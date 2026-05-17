@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PASTEF SIG Saint-Louis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="landing-page">
+        <div class="landing-panel card-animated">
+            <div class="landing-brand">
+                <img src="/static/images/logo.png" alt="Logo PASTEF" class="landing-logo">
+                <span class="landing-badge">
+                    <i class="fas fa-rocket"></i>
+                    PASTEF SIG
+                </span>
+                <h1>Saint-Louis</h1>
+                <p>Plateforme territoriale intégrée pour la gestion décentralisée des campagnes politiques.</p>
+            </div>
+
+            <div class="landing-actions">
+                <a class="btn-primary" href="/login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Se connecter
+                </a>
+                <a class="btn-secondary" href="/app">
+                    <i class="fas fa-th-large"></i>
+                    Accès rapide
+                </a>
+            </div>
+
+            <div class="landing-note">
+                <p id="server-status" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; font-weight: 500;">
+                    <span style="display: inline-block; width: 10px; height: 10px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite;"></span>
+                    Vérification du serveur...
+                </p>
+                <p style="font-size: 0.9rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(15, 23, 42, 0.08);">
+                    Identifiants : <code style="background: #f0fdf4; color: #10b981; padding: 0.2rem 0.4rem; border-radius: 0.3rem;">admin</code> / <code style="background: #f0fdf4; color: #10b981; padding: 0.2rem 0.4rem; border-radius: 0.3rem;">pastef123</code>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function checkServerHealth() {
+            const statusElement = document.getElementById('server-status');
+            try {
+                const response = await fetch('/health');
+                if (response.ok) {
+                    statusElement.innerHTML = '<span style="color: #10b981;">✓ Serveur opérationnel</span> - Utilisez les boutons ci-dessus pour accéder à l\'application.';
+                } else {
+                    throw new Error('Server responded with error');
+                }
+            } catch (error) {
+                statusElement.innerHTML = '<span style="color: #ef4444;">✗ Serveur non accessible</span> - Lancez d\'abord le serveur avec <code>uvicorn main:app --reload --host 0.0.0.0 --port 8000</code>';
+            }
+        }
+
+        // Check server health on page load
+        window.addEventListener('load', checkServerHealth);
+    </script>
+</body>
+</html>
